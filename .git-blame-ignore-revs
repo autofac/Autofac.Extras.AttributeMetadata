@@ -1,0 +1,12 @@
+# Ignore revisions in git blame - set your git config to use the file by convention:
+# git config blame.ignoreRevsFile .git-blame-ignore-revs
+#
+# Optional additional git config:
+# Mark any lines that have had a commit skipped using --ignore-rev with a `?`
+# git config --global blame.markIgnoredLines true
+# Mark any lines that were added in a skipped commit and can not be attributed with a `*`
+# git config --global blame.markUnblamableLines true
+
+# Rename and reorder tests to match the unit and specification test rules.
+72ff89d57be7a9b7b8b8d3072dda0e297098d6bd
+bbd6472e278c1301e0fc3456b621ef9cf36a2817
