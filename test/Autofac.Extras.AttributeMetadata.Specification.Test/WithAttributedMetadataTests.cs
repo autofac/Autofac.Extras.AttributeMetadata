@@ -47,20 +47,6 @@ public class WithAttributedMetadataTests
     }
 
     [Fact]
-    public void MetadataFromTypedViewAssemblyScanning()
-    {
-        var builder = new ContainerBuilder();
-        builder.RegisterMetadataRegistrationSources();
-        builder.RegisterAssemblyTypes(Assembly.GetExecutingAssembly())
-            .As<ITypedComponent>()
-            .WithAttributedMetadata<IDataAndCountView>();
-
-        var items = builder.Build().Resolve<IEnumerable<Lazy<ITypedComponent, IDataAndCountView>>>();
-
-        Assert.Single(items, p => p.Metadata.Data == "Hello" && p.Metadata.Count == 42);
-    }
-
-    [Fact]
     public void MetadataFromRegistrationWithAttributedMetadataModule()
     {
         // The module skips keys that are already present, so metadata is applied once even though
@@ -72,5 +58,19 @@ public class WithAttributedMetadataTests
         var item = builder.Build().Resolve<Meta<IReflectedComponent>>();
 
         Assert.Equal("Hello", item.Metadata["Data"]);
+    }
+
+    [Fact]
+    public void MetadataFromTypedViewAssemblyScanning()
+    {
+        var builder = new ContainerBuilder();
+        builder.RegisterMetadataRegistrationSources();
+        builder.RegisterAssemblyTypes(Assembly.GetExecutingAssembly())
+            .As<ITypedComponent>()
+            .WithAttributedMetadata<IDataAndCountView>();
+
+        var items = builder.Build().Resolve<IEnumerable<Lazy<ITypedComponent, IDataAndCountView>>>();
+
+        Assert.Single(items, p => p.Metadata.Data == "Hello" && p.Metadata.Count == 42);
     }
 }
