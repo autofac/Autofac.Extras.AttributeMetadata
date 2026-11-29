@@ -2,11 +2,11 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using System.Reflection;
-using Autofac.Extras.AttributeMetadata.Test.Stubs;
+using Autofac.Extras.AttributeMetadata.Specification.Test.Stubs;
 using Autofac.Features.Metadata;
 using Autofac.Integration.Mef;
 
-namespace Autofac.Extras.AttributeMetadata.Test;
+namespace Autofac.Extras.AttributeMetadata.Specification.Test;
 
 public class AutofacAttributeExtensionsTests
 {

@@ -1,10 +1,10 @@
 ﻿// Copyright (c) Autofac Project. All rights reserved.
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
-using Autofac.Extras.AttributeMetadata.Test.Stubs;
+using Autofac.Extras.AttributeMetadata.Specification.Test.Stubs;
 using Autofac.Features.Metadata;
 
-namespace Autofac.Extras.AttributeMetadata.Test;
+namespace Autofac.Extras.AttributeMetadata.Specification.Test;
 
 public class NestedScopeTests
 {
