@@ -18,7 +18,7 @@ public class NestedScopeTests
     }
 
     [Fact]
-    public void AttachToComponentRegistration_NestedLifetimeScope()
+    public void MetaResolvesWhenNestedScopeRegistersComponent()
     {
         // A child scope sees parent registrations wrapped in registrations that share the parent's
         // metadata dictionary, so the module must not attempt to add the same keys twice.

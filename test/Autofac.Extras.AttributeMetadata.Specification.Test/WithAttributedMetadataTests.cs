@@ -8,10 +8,10 @@ using Autofac.Integration.Mef;
 
 namespace Autofac.Extras.AttributeMetadata.Specification.Test;
 
-public class AutofacAttributeExtensionsTests
+public class WithAttributedMetadataTests
 {
     [Fact]
-    public void WithAttributedMetadata_AssemblyScanningBuilder()
+    public void MetadataFromAssemblyScanningRegistration()
     {
         // The single registration overload must not make the assembly scanning overload ambiguous.
         var builder = new ContainerBuilder();
@@ -25,7 +25,7 @@ public class AutofacAttributeExtensionsTests
     }
 
     [Fact]
-    public void WithAttributedMetadata_GenericTypeRegistration()
+    public void MetadataFromGenericTypeRegistration()
     {
         var builder = new ContainerBuilder();
         builder.RegisterType<ReflectedComponent>().As<IReflectedComponent>().WithAttributedMetadata();
@@ -36,7 +36,7 @@ public class AutofacAttributeExtensionsTests
     }
 
     [Fact]
-    public void WithAttributedMetadata_NonGenericTypeRegistration()
+    public void MetadataFromNonGenericTypeRegistration()
     {
         var builder = new ContainerBuilder();
         builder.RegisterType(typeof(ReflectedComponent)).As<IReflectedComponent>().WithAttributedMetadata();
@@ -47,7 +47,7 @@ public class AutofacAttributeExtensionsTests
     }
 
     [Fact]
-    public void WithAttributedMetadata_TypedViewAssemblyScanning()
+    public void MetadataFromTypedViewAssemblyScanning()
     {
         var builder = new ContainerBuilder();
         builder.RegisterMetadataRegistrationSources();
@@ -61,7 +61,7 @@ public class AutofacAttributeExtensionsTests
     }
 
     [Fact]
-    public void WithAttributedMetadata_WithAttributedMetadataModule()
+    public void MetadataFromRegistrationWithAttributedMetadataModule()
     {
         // The module skips keys that are already present, so metadata is applied once even though
         // both the module and the extension target the same registration.

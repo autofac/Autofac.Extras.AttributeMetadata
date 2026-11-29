@@ -42,7 +42,7 @@ public class MetadataHelperTests
     }
 
     [Fact]
-    public void GetMetadata_TypedViewNotFound()
+    public void GetMetadata_TypedViewAttributeMissing()
     {
         var metadata = MetadataHelper.GetMetadata<IDataView>(typeof(ProgrammaticComponent)).ToList();
 

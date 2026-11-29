@@ -7,7 +7,7 @@ using Autofac.Features.Scanning;
 
 namespace Autofac.Extras.AttributeMetadata.Test;
 
-public class AutofacAttributeExtensionsTestsSplit
+public class AutofacAttributeExtensionsTests
 {
     [Fact]
     public void WithAttributedMetadata_NullScanningBuilder()
